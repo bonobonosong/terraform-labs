@@ -3,7 +3,11 @@ resource "local_file" "abc" {
   filename = "${path.module}/abc.txt"
 }
 
+data "local_file" "abc"{
+    filename = local_file.abc.filename
+}
+
 resource "local_file" "def" {
-  content = "456!"
-  filename = "${path.module}/abc.txt"
+  content = data.local_file.abc.filename
+  filename = "${path.module}/def.txt"
 }
